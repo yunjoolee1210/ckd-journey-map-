@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>만성신장병(CKD) 환자 사용자 여정도</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+        
+        .journey-steps {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px 20px;
+            background: #f8f9fa;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        .step-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #764ba2;
+        }
+        
+        .persona-section {
+            padding: 50px 40px;
+            background: white;
+        }
+        
+        .persona-section h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: #764ba2;
+            text-align: center;
+        }
+        
+        .persona-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .persona-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .persona-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .persona-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .persona-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .persona-card li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+        
+        .journey-detail {
+            padding: 50px 40px;
+            background: #f8f9fa;
+        }
+        
+        .journey-item {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .journey-item-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+        
+        .journey-item-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .journey-item-title {
+            font-size: 1.8em;
+            color: #764ba2;
+            font-weight: 700;
+        }
+        
+        .priority-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.5em;
+            margin-left: auto;
+        }
+        
+        .quote {
+            font-size: 1.3em;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .pain-points, .features {
+            margin-top: 25px;
+        }
+        
+        .pain-points h4, .features h4 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pain-points h4:before {
+            content: "🔴";
+            font-size: 1.2em;
+        }
+        
+        .features h4:before {
+            content: "✅";
+            font-size: 1.2em;
+        }
+        
+        .pain-points ul, .features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .pain-points li, .features li {
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            position: relative;
+            padding-left: 45px;
+        }
+        
+        .pain-points li {
+            background: #ffe5e5;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .features li {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .persona-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+            
+            .journey-item {
+                padding: 25px;
+            }
+            
+            .journey-item-title {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>만성신장병(CKD) 환자 사용자 여정도</h1>
+            <p>진단부터 복지 활용까지 - Pain Points & 플랫폼 기능 제안</p>
+        </div>
+        
+        <div class="journey-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-title">진단</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-title">정보 탐색</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-title">검사 이해</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-title">일상 관리</div>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-title">복지 탐색</div>
+            </div>
+        </div>
+        
+        <div class="persona-section">
+            <h2>CKD 환자 특징 & 요구사항</h2>
+            <div class="persona-grid">
+                <div class="persona-card">
+                    <h3>환자 특징</h3>
+                    <ul>
+                        <li>만성신장병 진단 40~60대</li>
+                        <li>의료정보 접근성 낮음</li>
+                        <li>복지 정보 부족</li>
+                        <li>의사로부터 전문 용어만 들음 (크레아티닌, eGFR 등)</li>
+                        <li>유튜브/ChatGPT로 정보 탐색하지만 신뢰성 불확실</li>
+                        <li>병원마다 보는 검사 수치가 달라 혼란스러움</li>
+                    </ul>
+                </div>
+                <div class="persona-card">
+                    <h3>핵심 요구사항</h3>
+                    <ul>
+                        <li>공신력 있는 의료 정보 (질병청/식약처/복지부/신장학회)</li>
+                        <li>병원마다 다른 수치를 통합하고 자동 계산</li>
+                        <li>복지 정보를 자동으로 찾아주고 지역별로 제공</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="journey-detail">
+            <div class="journey-item">
+                <div class="journey-item-header">
+                    <div class="journey-item-number">1</div>
+                    <div class="journey-item-title">진단 받기</div>
+                </div>
+                <div class="quote">💭 "이게 무슨 뜻이지? 이제 어떻게 되는 거지?"</div>
+                
+                <div class="pain-points">
+                    <h4>Pain Points</h4>
+                    <ul>
+                        <li>혈액검사 여러 수치만 나옴 (크레아티닌, 단백질 등)</li>
+                        <li>eGFR 등은 생략 → 환자가 직접 계산해야 함</li>
+                        <li>병원마다 보는 수치가 다름 → 기억할 게 너무 많음</li>
+                    </ul>
+                </div>
+                
+                <div class="features">
+                    <h4>필요한 기능</h4>
+                    <ul>
+                        <li>맞춤형 시작 가이드 + 용어 사전</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="journey-item">
+                <div class="journey-item-header">
+                    <div class="journey-item-number">2</div>
+                    <div class="journey-item-title">정보 탐색</div>
+                    <span class="priority-badge">최우선</span>
+                </div>
+                <div class="quote">💭 "이게 무슨 뜻이지?"</div>
+                
+                <div class="pain-points">
+                    <h4>Pain Points</h4>
+                    <ul>
+                        <li>유튜브 학습 → 새 용어 등장 → 검색 → 무한 루프</li>
+                        <li>ChatGPT 정보의 신뢰성이 불확실</li>
+                    </ul>
+                </div>
+                
+                <div class="features">
+                    <h4>필요한 기능</h4>
+                    <ul>
+                        <li>공신력 있는 정보 제공 (질병청/식약처/복지부/신장학회)</li>
+                        <li>모르는 용어 즉시 설명</li>
+                        <li>대화 중 정보 자동 저장</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="journey-item">
+                <div class="journey-item-header">
+                    <div class="journey-item-number">3</div>
+                    <div class="journey-item-title">검사 & 이해</div>
+                    <span class="priority-badge">최우선</span>
+                </div>
+                <div class="quote">💭 "이 숫자가 뭘 의미하지?"</div>
+                
+                <div class="pain-points">
+                    <h4>Pain Points</h4>
+                    <ul>
+                        <li>삼성병원: eGFR 없음 / 서울대병원: 크레아티닌 중심</li>
+                        <li>환자가 병원마다 다른 수치를 모두 기억해야 함</li>
+                        <li>병원마다 검사 기준이 달라 혼란스러움</li>
+                    </ul>
+                </div>
+                
+                <div class="features">
+                    <h4>필요한 기능</h4>
+                    <ul>
+                        <li>대화 중 정보 저장: "크레아티닌 2.1..." → "💾 저장할까요?"</li>
+                        <li>eGFR 자동 계산 + 색상 표시 (🟢🟡🔴)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="journey-item">
+                <div class="journey-item-header">
+                    <div class="journey-item-number">4</div>
+                    <div class="journey-item-title">일상 관리</div>
+                </div>
+                <div class="quote">💭 "이거 먹어도 되나?"</div>
+                
+                <div class="pain-points">
+                    <h4>Pain Points</h4>
+                    <ul>
+                        <li>식당 메뉴 선택 시 매번 검색 필요</li>
+                        <li>복용약 상호작용 확인이 번거로움</li>
+                        <li>증상 판단이 어려움</li>
+                    </ul>
+                </div>
+                
+                <div class="features">
+                    <h4>필요한 기능</h4>
+                    <ul>
+                        <li>식단 검색 및 영양 정보 (식약처 기반)</li>
+                        <li>복용약 상호작용 자동 체크</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="journey-item">
+                <div class="journey-item-header">
+                    <div class="journey-item-number">5</div>
+                    <div class="journey-item-title">복지 탐색</div>
+                    <span class="priority-badge">최우선 - 가장 심각</span>
+                </div>
+                <div class="quote">💭 "이런 게 있었구나..."</div>
+                
+                <div class="pain-points">
+                    <h4>Pain Points</h4>
+                    <ul>
+                        <li>병원에서 복지 정보를 알려주지 않음</li>
+                        <li>정보 부족으로 못 받는 경우가 허다</li>
+                        <li>국가 vs 지방자치 복지 차이를 모름 (지역별 상이)</li>
+                    </ul>
+                </div>
+                
+                <div class="features">
+                    <h4>필요한 기능</h4>
+                    <ul>
+                        <li>복지 정보 자동 검색: 전국 → 지역별 추가</li>
+                        <li>중앙/지자체/민간 복지 통합 제공</li>
+                        <li>지역별 맞춤 정보 제공</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 CKD 환자 지원 플랫폼 기획안</p>
+        </div>
+    </div>
+</body>
+</html>
